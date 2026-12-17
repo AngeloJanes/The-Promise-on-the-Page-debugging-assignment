@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+
+<html>
+
+<body>
+
+    <div id="name"></div>
+    
+    <script>
+    async function getName() {
+      return "Ari";
+    }
+    async function asyncGetName() {
+      document.querySelector("#name").textContent = "Loading...";
+      document.querySelector("#name").dataset.loading = "true";
+      try {
+        document.querySelector("#name").textContent = await getName();
+      } catch {
+        document.querySelector("#name").textContent = "Error";
+      } finally {
+        document.querySelector("#name").dataset.loading = "false";
+      }
+    }
+
+    asyncGetName();
+    </script>
+
+</body>
+
+</html>
